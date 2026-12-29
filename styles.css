@@ -42,3 +42,6 @@
 .about-story .compact-stats strong{font-size:2rem;margin-bottom:8px}
 .about-story .experience-note{font-size:.75rem;margin:0}
 @media(max-width:420px){.about-story .compact-stats{grid-template-columns:1fr}}
+
+/* Launch contact */
+.contact-email{color:white;font-size:1.05rem;font-weight:700;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}.contact-email:focus-visible{outline-color:white}.inquiry-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:4px}.inquiry-actions .button{min-height:44px}.contact .inquiry-note a{text-decoration:underline}.privacy-main a{text-decoration:underline;overflow-wrap:anywhere}

@@ -17,29 +17,31 @@ document.querySelectorAll('[data-service]').forEach(link => link.addEventListene
   if (service) service.value = link.dataset.service;
 }));
 const form = document.querySelector('#inquiry-form');
-const email = ''; // Set to the confirmed public business inbox when supplied.
+const email = 'ttvo@technologist.com';
 if (form) {
   const status = document.querySelector('#inquiry-status');
   const button = document.querySelector('#inquiry-button');
-  const note = document.querySelector('#inquiry-note');
+  const copyButton = document.querySelector('#copy-brief');
   button.disabled = false;
-  if (email) {
-    button.textContent = 'Open email draft ↗';
-    note.textContent = 'This opens your email app. Review and send your message there; nothing is submitted through this website.';
-  }
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
+  copyButton.disabled = false;
+  const getBrief = () => {
     const data = new FormData(form);
-    const body = 'School or organization: ' + data.get('school') + '\nArea of interest: ' + data.get('service') + '\n\nProject details:\n' + data.get('project');
-    if (email) {
-      window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('vo edtech consulting inquiry') + '&body=' + encodeURIComponent(body);
-      status.textContent = 'Your email app should open. Review the draft before sending.';
-      return;
-    }
+    return 'School or organization: ' + data.get('school').trim() + '\nArea of interest: ' + data.get('service') + '\n\nProject details:\n' + data.get('project').trim();
+  };
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const body = getBrief();
+    window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('vo edtech consulting inquiry') + '&body=' + encodeURIComponent(body);
+    status.textContent = 'Your email app should open. If it does not, copy your brief and email ' + email + ' directly.';
+  });
+  copyButton.addEventListener('click', async () => {
+    if (!form.reportValidity()) return;
+    const body = getBrief();
     try {
       if (!navigator.clipboard) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(body);
-      status.textContent = 'Project brief copied. Nothing has been sent.';
+      status.textContent = 'Brief copied. Paste it into an email to ' + email + '. Nothing has been sent.';
     } catch {
       const copy = document.createElement('textarea'); copy.value = body; copy.readOnly = true;
       copy.setAttribute('aria-label','Project brief to copy'); copy.rows = 6;

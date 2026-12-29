@@ -5,7 +5,7 @@ Static consulting website for **vo edtech — k–12 technology & strategy consu
 Host on GitHub Pages from the `main` branch and root directory. No build tools or server are required. All fonts and image assets are local.
 
 ## Contact
-To enable a real email inquiry, enter the confirmed business inbox in the `email` constant in `main.js` and update the contact language in `privacy.html`. Until then, the form only prepares a project brief and copies it locally; it does not submit or store information.
+The public contact address is **ttvo@technologist.com**. The inquiry form prepares a draft in the visitor's email app, or copies a project brief for manual email; it does not submit or store information on the website. If the business address changes, update the visible email link in `index.html`, the email constant in `main.js`, and `privacy.html`.
 
 ## Brand
 - Petrol teal: #155E75
